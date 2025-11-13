@@ -18,7 +18,7 @@ public class PublisherService {
     }
 
     public Publisher getPublisherById(int id){
-        return publisherRepo.findById(id).orElseThrow(() -> new RuntimeException("Publisher do not exist"));
+        return publisherRepo.findById(id).orElse(null);
     }
 
     public Publisher saveOrUpdate(Publisher publisher){

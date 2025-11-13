@@ -19,7 +19,7 @@ public class CategoryService {
     }
 
     public Category getCategoryByID(int id){
-        return categoryRepo.findById(id).orElseThrow(() -> new RuntimeException("Category not found"));
+        return categoryRepo.findById(id).orElse(null);
     }
 
     public Category saveOrUpdate(Category category){

@@ -18,7 +18,7 @@ public class BookService {
     }
 
     public Book getBookById(int id){
-        return bookRepo.findById(id).orElseThrow(() -> new RuntimeException("Book do not exist"));
+        return bookRepo.findById(id).orElse(null);
     }
 
     public Book saveOrUpdate(Book book){

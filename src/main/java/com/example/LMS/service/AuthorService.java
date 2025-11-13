@@ -20,7 +20,7 @@ public class AuthorService {
 
     //Then we need to get an author by id
     public Author getAuthorById(int id){
-        return authorRepo.findById(id).orElseThrow(() -> new RuntimeException("Id not found !!"));
+        return authorRepo.findById(id).orElse(null);
     }
 
     public Author saveOrUpdateAuthor(Author author){

@@ -20,7 +20,7 @@ public class AuthorController {
     private AuthorService authorService;
 
     @GetMapping
-    public ResponseEntity<List<Author>> listAuthors(){
+    public ResponseEntity<List<Author>> getAllAuthors(){
         List<Author> authors = authorService.getAllAuthors();
         return ResponseEntity.ok(authors);
     }
@@ -40,8 +40,21 @@ public class AuthorController {
         return ResponseEntity.status(HttpStatus.CREATED).body(createdAuthor);
     }
 
-    //public ResponseEntity<Author> updateAuthor(@PathVariable int id, @RequestBody Author author){
-        //if ()
-    //}
+    @PutMapping("/{id}")
+    public ResponseEntity<Author> updateAuthor(@PathVariable int id, @RequestBody Author author){
+        Author existingAuthor = authorService.getAuthorById(id);
+        if(existingAuthor == null){
+            return ResponseEntity.notFound().build();
+        }
+        author.setId(id); //Ensure the id is set correctly
+        authorService.saveOrUpdateAuthor(author);
+        return ResponseEntity.ok(author);
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> removeAuthor(@PathVariable int id){
+        authorService.deleteAuthorById(id);
+        return ResponseEntity.noContent().build();
+    }
 
 }
