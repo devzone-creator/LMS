@@ -28,7 +28,7 @@ public class AuthorService {
     }
 
     public void deleteAuthorById(int id){
-        authorRepo.findById(id).orElseThrow(() -> new RuntimeException("Do not exist !!!"));
+        authorRepo.findById(id).orElse(null);
 
         authorRepo.deleteById(id);
     }

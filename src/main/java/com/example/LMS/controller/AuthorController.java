@@ -26,7 +26,7 @@ public class AuthorController {
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<Author> getAuthor(@PathVariable int id){
+    public ResponseEntity<Author> getAuthorById(@PathVariable int id){
         Author author = authorService.getAuthorById(id);
         if(author == null){
             return ResponseEntity.notFound().build();
@@ -53,6 +53,10 @@ public class AuthorController {
 
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> removeAuthor(@PathVariable int id){
+        Author author = authorService.getAuthorById(id);
+        if(author == null){
+            return ResponseEntity.notFound().build();
+        }
         authorService.deleteAuthorById(id);
         return ResponseEntity.noContent().build();
     }

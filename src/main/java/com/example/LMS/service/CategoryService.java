@@ -27,7 +27,7 @@ public class CategoryService {
     }
 
     public void deleteCategoryById(int id){
-        categoryRepo.findById(id).orElseThrow(() -> new RuntimeException("Do not Exist !!!"));
+        categoryRepo.findById(id).orElse(null);
 
         categoryRepo.deleteById(id);
     }

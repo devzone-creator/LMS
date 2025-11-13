@@ -26,7 +26,7 @@ public class PublisherService {
     }
 
     public void deletePublisherById(int id){
-        publisherRepo.findById(id).orElseThrow(() -> new RuntimeException("Do not exist"));
+        publisherRepo.findById(id).orElse(null);
 
         publisherRepo.deleteById(id);
     }

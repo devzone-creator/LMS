@@ -26,7 +26,7 @@ public class BookService {
     }
 
     public void deleteBookById(int id){
-        bookRepo.findById(id).orElseThrow(() -> new RuntimeException("Do not exist"));
+        bookRepo.findById(id).orElse(null);
 
         bookRepo.deleteById(id);
     }
